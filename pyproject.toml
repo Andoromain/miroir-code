@@ -34,11 +34,14 @@ dev = [
 ]
 
 [project.scripts]
-miroir-code = "miroir_code.cli:app"
+miroir-code = "miroir_code.cli:entree"
 
 [build-system]
 requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["miroir_code*"]
 
 [tool.typer]
 rich_help = true

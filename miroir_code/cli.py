@@ -287,5 +287,15 @@ def _build_fallback_profile(metrics: dict) -> "DeveloperProfile":
     )
 
 
-if __name__ == "__main__":
+def entree():
+    """Point d'entrée : la sous-commande `analyze` est facultative"""
+    import sys
+
+    args = sys.argv[1:]
+    if not args or args[0] not in ("analyze", "--version", "-v"):
+        sys.argv.insert(1, "analyze")
     app()
+
+
+if __name__ == "__main__":
+    entree()

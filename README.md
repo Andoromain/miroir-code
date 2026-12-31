@@ -11,10 +11,13 @@ Ton historique de commits raconte une histoire. Ce outil l'extrait, la fait anal
 ## Installation
 
 ```bash
-pip install -e .
+git clone git@github.com:Andoromain/miroir-code.git
+./miroir-code/install.sh
 ```
 
-Ou télécharge le binaire (à venir).
+Le script installe `uv` s'il manque, puis la commande `miroir-code`, utilisable depuis n'importe quel dossier.
+
+Mettre à jour : `git pull` puis `./install.sh`. Désinstaller : `uv tool uninstall miroir-code`.
 
 ## Utilisation
 
@@ -23,7 +26,7 @@ Ou télécharge le binaire (à venir).
 miroir-code
 
 # Spécifier un repo et un agent
-miroir-code --repo /var/www/html/sdainterface --agent codex
+miroir-code /var/www/html/sdainterface --agent codex
 
 # Sauvegarder le rapport en Markdown
 miroir-code --output rapport.md
