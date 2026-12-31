@@ -181,6 +181,8 @@ async def _run_analysis(
             console.print(f"[yellow]⚠️ Réponse agent invalide, fallback local: {e}[/]")
             profile = _build_fallback_profile(local_metrics)
 
+    profile.commits_analyzed = len(commits)
+
     # 5. Rendu
     renderer = Renderer(console)
 
@@ -231,7 +233,7 @@ def _build_fallback_profile(metrics: dict) -> "DeveloperProfile":
             name="Diversité fichiers",
             key="file_diversity",
             score=metrics.get("file_diversity", 50),
-            interpretation=f"{len(metrics.get('top_langs', []))} langages/extensions différents",
+            interpretation=f"{metrics.get('extension_count', 0)} langages/extensions différents",
             raw_value=metrics.get("file_diversity", 50),
         ),
         DimensionScore(
@@ -244,14 +246,14 @@ def _build_fallback_profile(metrics: dict) -> "DeveloperProfile":
         DimensionScore(
             name="Tendance tests",
             key="test_tendency",
-            score=metrics.get("test_pct", 0),
+            score=metrics.get("test_score", 0),
             interpretation=f"{metrics.get('test_pct', 0):.0f}% fichiers de test",
             raw_value=metrics.get("test_pct", 0),
         ),
         DimensionScore(
             name="Documentation",
             key="docs_tendency",
-            score=metrics.get("docs_pct", 0),
+            score=metrics.get("docs_score", 0),
             interpretation=f"{metrics.get('docs_pct', 0):.0f}% fichiers docs/markdown",
             raw_value=metrics.get("docs_pct", 0),
         ),
@@ -259,7 +261,7 @@ def _build_fallback_profile(metrics: dict) -> "DeveloperProfile":
             name="Portée large",
             key="scope_breadth",
             score=metrics.get("scope_breadth", 50),
-            interpretation=f"{metrics.get('scope_breadth', 50):.0f}% - {len(metrics.get('top_patterns', []))} dossiers racines",
+            interpretation=f"{metrics.get('root_dir_count', 0)} dossiers à la racine",
             raw_value=metrics.get("scope_breadth", 50),
         ),
     ]

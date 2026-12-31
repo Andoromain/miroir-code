@@ -2,7 +2,7 @@
 from datetime import datetime
 from enum import Enum
 from typing import Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class AgentType(str, Enum):
@@ -47,6 +47,11 @@ class DimensionScore(BaseModel):
     interpretation: str
     raw_value: Optional[float] = None
 
+    @field_validator("score")
+    @classmethod
+    def _limiter(cls, value: float) -> float:
+        return min(100.0, max(0.0, value))
+
 
 class DeveloperProfile(BaseModel):
     """Profil développeur complet"""
@@ -58,6 +63,7 @@ class DeveloperProfile(BaseModel):
     commit_frequency: dict[str, int] = Field(default_factory=dict)  # jour -> count
     hour_distribution: dict[int, int] = Field(default_factory=dict)  # heure -> count
     summary: str
+    commits_analyzed: int = 0
 
 
 class AgentConfig(BaseModel):

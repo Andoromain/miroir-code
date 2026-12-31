@@ -60,7 +60,7 @@ class Renderer:
         panel = Panel(
             Align.center(content),
             title="[bold]PROFIL DÉVELOPPEUR[/]",
-            subtitle="[dim]Basé sur 500 derniers commits[/]",
+            subtitle=f"[dim]Basé sur {profile.commits_analyzed} commits[/]",
             box=DOUBLE,
             border_style="bright_blue",
             padding=(1, 4),
@@ -78,14 +78,14 @@ class Renderer:
             header_style="bold cyan",
         )
 
-        table.add_column("Dimension", style="bold", width=25)
-        table.add_column("Score", justify="right", width=8)
-        table.add_column("Barre", width=30)
-        table.add_column("Interprétation", style="dim", width=50)
+        table.add_column("Dimension", style="bold", no_wrap=True)
+        table.add_column("Score", justify="right", no_wrap=True)
+        table.add_column("Barre", no_wrap=True)
+        table.add_column("Interprétation", style="dim")
 
         for dim in dimensions:
             # Barre de progression visuelle
-            bar_length = 28
+            bar_length = 20
             filled = int((dim.score / 100) * bar_length)
             bar = "█" * filled + "░" * (bar_length - filled)
 

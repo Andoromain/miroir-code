@@ -145,7 +145,7 @@ def compute_local_metrics(commits: list[CommitData]) -> dict:
     total = len(commits)
 
     # Heures nocturnes (22h-5h)
-    nocturnal = sum(1 for c in commits if 22 <= c.date.hour <= 5)
+    nocturnal = sum(1 for c in commits if c.date.hour >= 22 or c.date.hour < 5)
     nocturnal_pct = (nocturnal / total) * 100
 
     # Taille moyenne commits
@@ -198,9 +198,8 @@ def compute_local_metrics(commits: list[CommitData]) -> dict:
     # Portée (dossiers racine)
     root_dirs = set()
     for f in all_files:
-        parts = f.split("/")
-        if parts:
-            root_dirs.add(parts[0])
+        if "/" in f:
+            root_dirs.add(f.split("/")[0])
     scope_breadth = min(100, len(root_dirs) * 10)
 
     return {
@@ -209,9 +208,13 @@ def compute_local_metrics(commits: list[CommitData]) -> dict:
         "refactor_pct": refactor_pct,
         "file_diversity": min(100, file_diversity * 5),  # scaling
         "regularity": regularity,
-        "test_pct": test_pct * 2,  # scaling
-        "docs_pct": docs_pct * 5,  # scaling
+        "test_pct": test_pct,
+        "test_score": min(100, test_pct * 2),  # scaling
+        "docs_pct": docs_pct,
+        "docs_score": min(100, docs_pct * 5),  # scaling
         "scope_breadth": scope_breadth,
+        "extension_count": len(all_extensions),
+        "root_dir_count": len(root_dirs),
         "hour_dist": {h: sum(1 for c in commits if c.date.hour == h) for h in range(24)},
         "day_dist": dict(day_counts),
         "top_langs": list(Counter(f.split(".")[-1] for f in all_files if "." in f).most_common(10)),
