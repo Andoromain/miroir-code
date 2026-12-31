@@ -11,7 +11,7 @@ Ton historique de commits raconte une histoire. Ce outil l'extrait, la fait anal
 ## Installation
 
 ```bash
-git clone git@github.com:Andoromain/miroir-code.git
+git clone https://github.com/Andoromain/miroir-code.git
 ./miroir-code/install.sh
 ```
 
@@ -26,7 +26,7 @@ Mettre à jour : `git pull` puis `./install.sh`. Désinstaller : `uv tool uninst
 miroir-code
 
 # Spécifier un repo et un agent
-miroir-code /var/www/html/sdainterface --agent codex
+miroir-code /chemin/du/projet --agent codex
 
 # Sauvegarder le rapport en Markdown
 miroir-code --output rapport.md
@@ -42,7 +42,9 @@ miroir-code --list-agents
 | Claude Code | `claude -p` | Nécessite `claude` CLI configuré |
 | Codex | `codex exec` | Nécessite `codex` CLI |
 | Gemini CLI | `gemini -p` | Gratuit, gros contexte |
-| Personnalisé | N'importe quel CLI stdin/stdout | Via `--agent-custom "cmd"` |
+| Personnalisé | N'importe quel CLI stdin/stdout | Via `--agent custom --agent-cmd "cmd"` |
+
+L'agent choisi reçoit des données tirées de ton historique Git. Pour que tout reste sur ta machine, utilise les métriques locales seules : `miroir-code --agent custom --agent-cmd false`.
 
 ## Exemple de sortie
 

@@ -95,7 +95,7 @@ def _list_agents():
     for atype, config in agents.items():
         available = "✅" if __import__("shutil").which(config.command) else "❌"
         console.print(f"  {available} [cyan]{atype.value}[/] -> {config.command} {' '.join(config.args)}")
-    console.print("\n[dim]Utilisez --agent-custom pour un agent personnalisé[/]\n")
+    console.print("\n[dim]Utilisez --agent custom --agent-cmd 'cmd' pour un agent personnalisé[/]\n")
 
 
 def _build_agent_config(
